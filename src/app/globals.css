@@ -654,7 +654,7 @@ nav .wrap {
   grid-template-rows: auto minmax(200px, 1fr) auto;
   padding-top: clamp(84px, 13vh, 140px);
   overflow: hidden;
-  background: radial-gradient(60% 50% at 78% 18%, rgba(124, 147, 240, 0.06), transparent 70%);
+  background: radial-gradient(56% 42% at 78% 32%, rgba(124, 147, 240, 0.06), transparent 68%);
 }
 
 .sx-pin .sxp {
@@ -668,6 +668,8 @@ nav .wrap {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 85%, transparent 100%);
 }
 
 .sxbg i {
