@@ -80,14 +80,27 @@ export const SERVICES: ServiceItem[] = [
 
 export type ProjectLayoutKind = "shop" | "book" | "prof" | "app" | "dash";
 
+export type ProjectCategory =
+  | "E-Commerce"
+  | "Healthcare"
+  | "Creative"
+  | "EdTech"
+  | "Logistics";
+
 export interface ProjectItem {
+  slug: string;
   year: string;
   name: string;
   type: string;
+  category: ProjectCategory;
   stack: string[];
   hue: number;
   kind: ProjectLayoutKind;
+  headline: string;
   description: string;
+  challenge: string;
+  approach: string;
+  services: string[];
   features: string[];
   url: string;
   img?: string;
@@ -95,14 +108,22 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    slug: "lumbung-kopi",
     year: "2025",
     name: "Lumbung Kopi",
     type: "Online store",
+    category: "E-Commerce",
     stack: ["Vite", "Node.js"],
     hue: 28,
     kind: "shop",
+    headline: "Online store for a local coffee roaster with seamless checkout.",
     description:
       "Online store for a local coffee roaster with a catalog, cart, and integrated payments.",
+    challenge:
+      "Lumbung Kopi relied on manual WhatsApp orders that slowed down fulfillment and caused frequent stock mismatches during seasonal roast drops.",
+    approach:
+      "We designed a fast, mobile-first storefront with real-time inventory, grind-size variants, and automated payment & shipping calculations.",
+    services: ["UI/UX Design", "Web Development", "Payment Integration"],
     features: [
       "Product catalog & filters",
       "Cart & checkout",
@@ -112,14 +133,22 @@ export const PROJECTS: ProjectItem[] = [
     url: "lumbung-kopi.example",
   },
   {
+    slug: "sigap-klinik",
     year: "2025",
     name: "Sigap Klinik",
     type: "Booking system",
+    category: "Healthcare",
     stack: ["Vue", "Laravel"],
     hue: 170,
     kind: "book",
+    headline: "Online doctor appointment booking with automated patient reminders.",
     description:
       "Online doctor appointment booking with automated reminders for patients.",
+    challenge:
+      "Patients experienced long waiting times due to phone-only scheduling and high no-show rates without automated follow-ups.",
+    approach:
+      "We built a real-time doctor schedule calendar paired with WhatsApp appointment reminders and an intuitive clinic admin panel.",
+    services: ["Product Design", "Full-Stack Web", "WhatsApp Automation"],
     features: [
       "Doctor schedule calendar",
       "WhatsApp reminders",
@@ -129,14 +158,22 @@ export const PROJECTS: ProjectItem[] = [
     url: "sigap-klinik.example",
   },
   {
+    slug: "arunika-studio",
     year: "2024",
     name: "Arunika Studio",
     type: "Company profile",
+    category: "Creative",
     stack: ["Vanilla JS", "GSAP"],
     hue: 260,
     kind: "prof",
+    headline: "Creative studio profile with fluid scroll choreography and gallery.",
     description:
       "Creative studio profile website featuring scroll animations and a work gallery.",
+    challenge:
+      "Arunika Studio needed a flagship digital presence that reflected their motion-driven brand identity without sacrificing load speed.",
+    approach:
+      "We crafted custom GSAP scroll transitions and lightweight interactive case-study previews, achieving a 95+ Lighthouse performance score.",
+    services: ["Art Direction", "Motion Design", "Frontend Engineering"],
     features: [
       "Section entrance animations",
       "Interactive work gallery",
@@ -146,14 +183,22 @@ export const PROJECTS: ProjectItem[] = [
     url: "arunika-studio.example",
   },
   {
+    slug: "taman-baca-digital",
     year: "2024",
     name: "Taman Baca Digital",
     type: "Web application",
+    category: "EdTech",
     stack: ["React", "Firebase"],
     hue: 195,
     kind: "app",
+    headline: "Community digital library for catalog browsing and book lending.",
     description:
       "Community digital library: book catalog, borrowing system, and personal reading lists.",
+    challenge:
+      "Community volunteers tracked hundreds of borrowed books in spreadsheets, making availability checks and due-date reminders difficult.",
+    approach:
+      "We developed a searchable web app with instant availability status, personal reading lists, and automated due-date notifications.",
+    services: ["UX Research", "Web Application", "Cloud Sync"],
     features: [
       "Book catalog & search",
       "Borrowing & returns",
@@ -163,14 +208,22 @@ export const PROJECTS: ProjectItem[] = [
     url: "taman-baca.example",
   },
   {
+    slug: "nusa-logistik",
     year: "2023",
     name: "Nusa Logistik",
     type: "Internal dashboard",
+    category: "Logistics",
     stack: ["Svelte", "PostgreSQL"],
     hue: 235,
     kind: "dash",
+    headline: "Real-time fleet, shipment, and warehouse performance dashboard.",
     description:
       "Internal dashboard to monitor deliveries, fleet status, and warehouse performance in real time.",
+    challenge:
+      "Operations managers had to consolidate daily CSV exports from multiple warehouses to track fleet utilization and delivery SLAs.",
+    approach:
+      "We unified their telemetry into a responsive PostgreSQL-backed dashboard with live shipment tracking and one-click report exports.",
+    services: ["System Architecture", "Dashboard UI", "API & Database"],
     features: [
       "Shipment tracking",
       "Fleet reports",

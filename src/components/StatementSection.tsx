@@ -56,14 +56,14 @@ export function StatementSection() {
       // Slide 1 reveal
       tl.to(s0Meta, { opacity: 1, y: 0, duration: 0.12 }, 0.02)
         .to(s0Words, { opacity: 1, stagger: 0.05, duration: 0.28 }, 0.02)
-        .to(".stbg", { xPercent: 18, yPercent: -10, duration: 0.5 }, 0)
+        .to(".stbg", { yPercent: -5, duration: 0.5 }, 0)
         // Transition Slide 1 -> Slide 2
         .to(slides[0], { autoAlpha: 0, y: -24, duration: 0.1 }, 0.4)
         .to(slides[1], { autoAlpha: 1, y: 0, duration: 0.1 }, 0.48)
         // Slide 2 reveal
         .to(s1Meta, { opacity: 1, y: 0, duration: 0.12 }, 0.5)
         .to(s1Words, { opacity: 1, stagger: 0.045, duration: 0.3 }, 0.52)
-        .to(".stbg", { xPercent: -12, yPercent: 8, duration: 0.45 }, 0.5)
+        .to(".stbg", { yPercent: 5, duration: 0.45 }, 0.5)
         // Brief hold at end before unpinning
         .to({}, { duration: 0.1 }, 0.9);
 
@@ -83,7 +83,12 @@ export function StatementSection() {
       className="st"
     >
       <div className="stp">
-        <div className="stbg" aria-hidden="true" />
+        <div className="stbg" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
 
         <div className="stc">
           {STATEMENT_SLIDES.map((slide, sIdx) => {

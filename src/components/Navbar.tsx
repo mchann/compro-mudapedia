@@ -1,15 +1,23 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import { NAV_LINKS, WA_URL } from "@/data/landing";
 import { ArrowUpRightIcon, LogoMark } from "./Icons";
 import { useSmoothScroll } from "./SmoothScrollProvider";
+import { usePageTransition } from "./PageTransitionProvider";
 
 export function Navbar() {
   const { scrollTo } = useSmoothScroll();
+  const { navigateWithCurtain } = usePageTransition();
+  const pathname = usePathname();
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    if (pathname !== "/") {
+      navigateWithCurtain(`/${href === "#hero" ? "" : href}`);
+      return;
+    }
     scrollTo(href, { offset: 0 });
   };
 

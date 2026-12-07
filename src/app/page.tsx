@@ -20,7 +20,7 @@ export default function HomePage() {
         <StatementSection />
         <TrackRecord />
         <ServicesSection />
-        <ProjectsSection />
+        <ProjectsSection limit={4} />
         <PackagesSection />
         <TeamSection />
       </main>
