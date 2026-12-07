@@ -5,7 +5,7 @@ export function ContactSection() {
   return (
     <section id="contact">
       <div className="wrap">
-        <div className="ey">/ 06</div>
+        <div className="ey">/ 07</div>
         <h2>Let&apos;s bring your project to life.</h2>
         <div className="cr">
           <a
@@ -16,7 +16,9 @@ export function ContactSection() {
           >
             Contact via WhatsApp
           </a>
-          <span className="mute">halo@mudapedia.example</span>
+          <a className="mute" href="mailto:mudapedigital@gmail.com">
+            mudapedigital@gmail.com
+          </a>
           <span className="mute">@mudapedia.id</span>
         </div>
       </div>

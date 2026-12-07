@@ -23,7 +23,9 @@ export function Footer() {
               X
             </a>
           </div>
-          <div className="fm">halo@mudapedia.example</div>
+          <div className="fm">
+            <a href="mailto:mudapedigital@gmail.com">mudapedigital@gmail.com</a>
+          </div>
         </div>
         <div className="fr">
           <nav>

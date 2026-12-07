@@ -1,16 +1,15 @@
 import React from "react";
 
-export function LogoMark({ stroke = "#7C93F0", width = 26, height = 22 }: { stroke?: string; width?: number; height?: number }) {
+export function LogoMark({ width = 34, height = 20 }: { width?: number; height?: number }) {
   return (
-    <svg width={width} height={height} viewBox="0 0 30 26" fill="none" aria-hidden="true">
-      <path
-        d="M2 24V12C2 4 12 2 15 12c3-10 13-8 13 0v12"
-        stroke={stroke}
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/logo-mudapedia.webp"
+      alt=""
+      width={width}
+      height={height}
+      style={{ objectFit: "contain", display: "block" }}
+    />
   );
 }
 

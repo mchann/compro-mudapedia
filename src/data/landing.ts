@@ -462,6 +462,44 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
 ];
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "How long does it take to build a website or custom system?",
+    answer:
+      "A single-page landing page typically ships in 1–2 weeks. Multi-page company profiles take 3–4 weeks, while custom web applications, dashboards, and Web3 integrations take 4–8 weeks depending on scope.",
+  },
+  {
+    question: "Do you handle Web3, blockchain, and crypto interfaces?",
+    answer:
+      "Yes. We build high-speed Web3 frontends, wallet-connect flows, token/NFT dashboards, and custom backend integrations alongside traditional business websites and internal tools.",
+  },
+  {
+    question: "What is included in your project packages?",
+    answer:
+      "Every package includes responsive design across desktop and mobile, clean production code, basic performance optimization, and dedicated revision rounds. Company and Custom packages can also include domain, hosting setup, and ongoing maintenance.",
+  },
+  {
+    question: "How does the revision and feedback process work?",
+    answer:
+      "We share live staging links at each milestone—wireframe, visual design, and development—so you can review and request adjustments early with transparent communication.",
+  },
+  {
+    question: "Can we request custom features or third-party integrations later?",
+    answer:
+      "Definitely. We architect every codebase modularly so new pages, payment gateways, CRM/WhatsApp automations, or analytics dashboards can be added cleanly as your business grows.",
+  },
+  {
+    question: "How do we start a project with Mudapedia?",
+    answer:
+      "Reach out via WhatsApp or email with a brief overview of your goals. We will schedule a short discovery call, align on scope and timeline, and send a clear proposal.",
+  },
+];
+
 export const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },

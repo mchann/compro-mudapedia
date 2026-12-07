@@ -46,7 +46,7 @@ export function StatementSection() {
           scrub: 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          refreshPriority: 2,
+          refreshPriority: 3,
           onUpdate: (self) => {
             setActiveSlide(self.progress >= 0.48 ? 1 : 0);
           },

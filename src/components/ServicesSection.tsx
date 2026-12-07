@@ -65,7 +65,7 @@ export function ServicesSection() {
             scrub: 0.6,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            refreshPriority: 1,
+            refreshPriority: 2,
             onUpdate: (self) => set(Math.round(self.progress * (totalCols - 1))),
           },
         })

@@ -7,6 +7,8 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { PackagesSection } from "@/components/PackagesSection";
 import { TeamSection } from "@/components/TeamSection";
+import { LogoConstructSection } from "@/components/LogoConstructSection";
+import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { FloatingConsult } from "@/components/FloatingConsult";
@@ -24,6 +26,8 @@ export default function HomePage() {
         <PackagesSection />
         <TeamSection />
       </main>
+      <LogoConstructSection />
+      <FaqSection />
       <ContactSection />
       <Footer />
       <FloatingConsult />

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
 import {
   PROJECTS,
   type ProjectCategory,
@@ -19,22 +19,6 @@ type FilterValue = "All" | ProjectCategory;
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   const { navigateWithCurtain } = usePageTransition();
-  const cursorRef = useRef<HTMLSpanElement>(null);
-  const quickX = useRef<gsap.QuickToFunc | null>(null);
-  const quickY = useRef<gsap.QuickToFunc | null>(null);
-
-  useEffect(() => {
-    const el = cursorRef.current;
-    if (!el) return;
-    quickX.current = gsap.quickTo(el, "x", { duration: 0.28, ease: "power3.out" });
-    quickY.current = gsap.quickTo(el, "y", { duration: 0.28, ease: "power3.out" });
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    quickX.current?.(e.clientX - rect.left);
-    quickY.current?.(e.clientY - rect.top);
-  };
 
   return (
     <a
@@ -45,22 +29,20 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         navigateWithCurtain(`/projects/${project.slug}`);
       }}
     >
-      <div className="pj-card-media" onMouseMove={handleMouseMove}>
+      <div className="pj-card-media">
         <ProjectShot project={project} />
-        <span className="pj-cursor" ref={cursorRef} aria-hidden="true">
-          View
-        </span>
+        <span className="pj-badge">{project.year}</span>
       </div>
 
       <div className="pj-card-foot">
-        <div className="pj-card-name">
-          <span className="pj-dot" aria-hidden="true" />
+        <div className="pj-card-title">
+          <span className="pj-slash" aria-hidden="true">
+            /
+          </span>
           <h3>{project.name}</h3>
+          <span className="pj-cat-label">({project.category})</span>
         </div>
-        <div className="pj-card-meta">
-          <span className="pj-meta-pill">{project.category}</span>
-          <span className="pj-meta-yr">{project.year}</span>
-        </div>
+        <p className="pj-card-summary">{project.description}</p>
       </div>
     </a>
   );
