@@ -2069,11 +2069,35 @@ nav .wrap {
 }
 
 @media (max-width: 700px) {
+  .lc-stage {
+    inset: 22vh 0 24vh 0;
+  }
   .lc-copy {
-    max-width: 62%;
+    max-width: calc(100% - 40px);
+  }
+  .lc-copy h3 {
+    font-size: clamp(24px, 7vw, 34px);
+  }
+  .lc-copy p {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .lc-copy-1 {
+    top: 76px;
+    left: 20px;
   }
   .lc-copy-2 {
-    bottom: 70px;
+    bottom: 78px;
+    left: 20px;
+    right: 20px;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .lc-foot {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    padding-right: 68px;
   }
 }
 
@@ -2455,6 +2479,19 @@ footer::before {
 
   .card {
     padding: 26px;
+  }
+
+  .st-h {
+    font-size: clamp(32px, 9.5vw, 48px);
+  }
+
+  .pd-meta-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-all-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
