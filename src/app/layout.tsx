@@ -14,6 +14,11 @@ export const metadata: Metadata = {
   title: "Mudapedia Digital Indonesia",
   description:
     "Mudapedia Digital Indonesia helps businesses build reliable, fast, and scalable websites, applications, and digital systems.",
+  icons: {
+    icon: "/logo-mudapedia.webp",
+    shortcut: "/logo-mudapedia.webp",
+    apple: "/logo-mudapedia.webp",
+  },
 };
 
 export const viewport: Viewport = {
