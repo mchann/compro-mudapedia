@@ -1,0 +1,419 @@
+export const WA_URL =
+  "https://wa.me/6281234567890?text=" +
+  encodeURIComponent(
+    "Hello Mudapedia, I would like to consult about building a website."
+  );
+
+export interface StatementSlide {
+  eyebrow: string;
+  headline: string;
+  subtitle: string;
+}
+
+export const STATEMENT_SLIDES: StatementSlide[] = [
+  {
+    eyebrow: "Who we are",
+    headline: "Mudapedia Digital Indonesia.",
+    subtitle:
+      "A digital development studio building fast, reliable systems for modern teams.",
+  },
+  {
+    eyebrow: "Our approach",
+    headline: "Built for speed, clarity, and scale.",
+    subtitle:
+      "From Web3 interfaces to custom enterprise dashboards, engineered end-to-end.",
+  },
+];
+
+export interface TrackRecordItem {
+  label: string;
+  sublabel: string;
+  value: number;
+}
+
+export const TRACK_RECORDS: TrackRecordItem[] = [
+  { label: "Completed projects", sublabel: "since 2021", value: 48 },
+  { label: "Active clients", sublabel: "SMEs, startups, institutions", value: 32 },
+  {
+    label: "Years of experience",
+    sublabel: "Web, apps, custom systems",
+    value: 5,
+  },
+];
+
+export interface ServiceItem {
+  title: string;
+  items: string[];
+}
+
+export const SERVICES: ServiceItem[] = [
+  {
+    title: "Website development",
+    items: [
+      "Company profile",
+      "Landing page",
+      "Online store",
+      "Responsive design",
+    ],
+  },
+  {
+    title: "UI/UX design",
+    items: ["User research", "Wireframe", "Interactive prototype"],
+  },
+  {
+    title: "Custom systems",
+    items: [
+      "Dashboard",
+      "Internal applications",
+      "Workflow integrations",
+    ],
+  },
+  {
+    title: "Maintenance & SEO",
+    items: [
+      "Regular updates",
+      "Data backups",
+      "Search engine optimization",
+    ],
+  },
+];
+
+export type ProjectLayoutKind = "shop" | "book" | "prof" | "app" | "dash";
+
+export interface ProjectItem {
+  year: string;
+  name: string;
+  type: string;
+  stack: string[];
+  hue: number;
+  kind: ProjectLayoutKind;
+  description: string;
+  features: string[];
+  url: string;
+  img?: string;
+}
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    year: "2025",
+    name: "Lumbung Kopi",
+    type: "Online store",
+    stack: ["Vite", "Node.js"],
+    hue: 28,
+    kind: "shop",
+    description:
+      "Online store for a local coffee roaster with a catalog, cart, and integrated payments.",
+    features: [
+      "Product catalog & filters",
+      "Cart & checkout",
+      "Payment integration",
+      "Order dashboard",
+    ],
+    url: "lumbung-kopi.example",
+  },
+  {
+    year: "2025",
+    name: "Sigap Klinik",
+    type: "Booking system",
+    stack: ["Vue", "Laravel"],
+    hue: 170,
+    kind: "book",
+    description:
+      "Online doctor appointment booking with automated reminders for patients.",
+    features: [
+      "Doctor schedule calendar",
+      "WhatsApp reminders",
+      "Visit records",
+      "Clinic admin panel",
+    ],
+    url: "sigap-klinik.example",
+  },
+  {
+    year: "2024",
+    name: "Arunika Studio",
+    type: "Company profile",
+    stack: ["Vanilla JS", "GSAP"],
+    hue: 260,
+    kind: "prof",
+    description:
+      "Creative studio profile website featuring scroll animations and a work gallery.",
+    features: [
+      "Section entrance animations",
+      "Interactive work gallery",
+      "Contact form",
+      "95+ performance score",
+    ],
+    url: "arunika-studio.example",
+  },
+  {
+    year: "2024",
+    name: "Taman Baca Digital",
+    type: "Web application",
+    stack: ["React", "Firebase"],
+    hue: 195,
+    kind: "app",
+    description:
+      "Community digital library: book catalog, borrowing system, and personal reading lists.",
+    features: [
+      "Book catalog & search",
+      "Borrowing & returns",
+      "Personal reading lists",
+      "Due-date notifications",
+    ],
+    url: "taman-baca.example",
+  },
+  {
+    year: "2023",
+    name: "Nusa Logistik",
+    type: "Internal dashboard",
+    stack: ["Svelte", "PostgreSQL"],
+    hue: 235,
+    kind: "dash",
+    description:
+      "Internal dashboard to monitor deliveries, fleet status, and warehouse performance in real time.",
+    features: [
+      "Shipment tracking",
+      "Fleet reports",
+      "Warehouse performance charts",
+      "Report exports",
+    ],
+    url: "nusa-logistik.example",
+  },
+];
+
+export interface PackageItem {
+  name: string;
+  price: string;
+  unit: string;
+  features: string[];
+  featured?: boolean;
+  tag?: string;
+}
+
+export const PACKAGES: PackageItem[] = [
+  {
+    name: "Starter",
+    price: "Rp 2,5 jt",
+    unit: "starting from",
+    features: [
+      "Single-page landing page",
+      "Responsive design",
+      "WhatsApp integration",
+      "Two rounds of revisions",
+    ],
+  },
+  {
+    name: "Company",
+    price: "Rp 7,5 jt",
+    unit: "starting from",
+    featured: true,
+    tag: "Recommended",
+    features: [
+      "Up to seven pages website",
+      "Custom design & animations",
+      "Basic SEO optimization",
+      "First-year domain & hosting",
+      "Four rounds of revisions",
+    ],
+  },
+  {
+    name: "Custom",
+    price: "Let's talk",
+    unit: "based on scope",
+    features: [
+      "Tailored apps & systems",
+      "Dashboards & third-party integrations",
+      "Technical guidance",
+      "Scheduled maintenance",
+    ],
+  },
+];
+
+export type TeamCategory = "core" | "intern" | "alumni";
+
+export interface TeamMember {
+  category: TeamCategory;
+  name: string;
+  role: string;
+  hue: number;
+  initials: string;
+  period: string;
+  email: string;
+  meta: [string, string];
+  bio: string;
+  skills: string[];
+  works: string[];
+  links: string[];
+}
+
+export const TEAM_TABS: { key: TeamCategory; label: string }[] = [
+  { key: "core", label: "Core team" },
+  { key: "intern", label: "Intern" },
+  { key: "alumni", label: "Alumni" },
+];
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    category: "core",
+    name: "Raka Pratama",
+    role: "Founder & Lead Engineer",
+    hue: 215,
+    initials: "RP",
+    period: "Since 2021",
+    email: "raka@mudapedia.example",
+    meta: ["Focus", "System architecture & performance"],
+    bio: "Responsible for system architecture and code quality standards, focusing on performance and interactive experiences.",
+    skills: ["JavaScript", "Three.js", "GSAP", "Node.js"],
+    works: ["arunika-studio.example", "lumbung-kopi.example"],
+    links: ["GitHub", "LinkedIn"],
+  },
+  {
+    category: "core",
+    name: "Salsa Wirani",
+    role: "UI/UX Designer",
+    hue: 250,
+    initials: "SW",
+    period: "Since 2022",
+    email: "salsa@mudapedia.example",
+    meta: ["Focus", "Design systems & user research"],
+    bio: "Designs user flows and design systems so every product feels consistent and effortless to use.",
+    skills: ["Figma", "Design System", "Prototyping", "Motion"],
+    works: ["sigap-klinik.example", "taman-baca.example"],
+    links: ["Behance", "Instagram"],
+  },
+  {
+    category: "core",
+    name: "Dimas Anggara",
+    role: "Frontend Developer",
+    hue: 200,
+    initials: "DA",
+    period: "Since 2022",
+    email: "dimas@mudapedia.example",
+    meta: ["Focus", "Interfaces & accessibility"],
+    bio: "Translates designs into fast, precise, and accessible user interfaces.",
+    skills: ["Vite", "CSS", "GSAP", "Svelte"],
+    works: ["nusa-logistik.example", "arunika-studio.example"],
+    links: ["GitHub", "Instagram"],
+  },
+  {
+    category: "core",
+    name: "Nadia Kusuma",
+    role: "Backend Developer",
+    hue: 230,
+    initials: "NK",
+    period: "Since 2023",
+    email: "nadia@mudapedia.example",
+    meta: ["Focus", "APIs & databases"],
+    bio: "Builds stable, secure, and maintainable APIs and databases.",
+    skills: ["Node.js", "PostgreSQL", "Laravel", "Docker"],
+    works: ["sigap-klinik.example", "nusa-logistik.example"],
+    links: ["GitHub", "LinkedIn"],
+  },
+  {
+    category: "core",
+    name: "Bima Saputra",
+    role: "Project Manager",
+    hue: 185,
+    initials: "BS",
+    period: "Since 2021",
+    email: "bima@mudapedia.example",
+    meta: ["Focus", "Timelines & client communication"],
+    bio: "Manages timelines, client communication, and ensures every project ships on schedule.",
+    skills: ["Scrum", "Notion", "User Research"],
+    works: ["lumbung-kopi.example", "taman-baca.example"],
+    links: ["LinkedIn", "Instagram"],
+  },
+  {
+    category: "intern",
+    name: "Aulia Rahma",
+    role: "UI Design Intern",
+    hue: 320,
+    initials: "AR",
+    period: "Intern, Sep 2026 – Feb 2027",
+    email: "aulia@mudapedia.example",
+    meta: ["Mentor", "Salsa Wirani"],
+    bio: "Assists with user research and refining UI components for client projects.",
+    skills: ["Figma", "Wireframe", "User Research"],
+    works: ["taman-baca.example"],
+    links: ["Behance", "Instagram"],
+  },
+  {
+    category: "intern",
+    name: "Fikri Ramadhan",
+    role: "Frontend Intern",
+    hue: 160,
+    initials: "FR",
+    period: "Intern, Oct 2026 – Mar 2027",
+    email: "fikri@mudapedia.example",
+    meta: ["Mentor", "Dimas Anggara"],
+    bio: "Learns to build responsive UI components and write clean, maintainable CSS.",
+    skills: ["HTML", "CSS", "JavaScript"],
+    works: ["arunika-studio.example"],
+    links: ["GitHub", "LinkedIn"],
+  },
+  {
+    category: "intern",
+    name: "Maya Lestari",
+    role: "Backend Intern",
+    hue: 20,
+    initials: "ML",
+    period: "Intern, Oct 2026 – Mar 2027",
+    email: "maya@mudapedia.example",
+    meta: ["Mentor", "Nadia Kusuma"],
+    bio: "Helps write API endpoints and automated tests for the booking system.",
+    skills: ["Node.js", "SQL", "Testing"],
+    works: ["sigap-klinik.example"],
+    links: ["GitHub", "LinkedIn"],
+  },
+  {
+    category: "alumni",
+    name: "Yoga Prasetyo",
+    role: "Frontend Developer",
+    hue: 275,
+    initials: "YP",
+    period: "2021 – 2023",
+    email: "yoga@alumni.example",
+    meta: ["Now at", "Studio Lintas"],
+    bio: "Helped build Mudapedia's foundational UI component library and first online store.",
+    skills: ["React", "CSS", "Vite"],
+    works: ["lumbung-kopi.example"],
+    links: ["GitHub", "LinkedIn"],
+  },
+  {
+    category: "alumni",
+    name: "Intan Permata",
+    role: "Product Designer",
+    hue: 340,
+    initials: "IP",
+    period: "2022 – 2024",
+    email: "intan@alumni.example",
+    meta: ["Now at", "Kopi Kita Digital"],
+    bio: "Designed booking flows and early design systems for several client projects.",
+    skills: ["Figma", "Prototyping", "Design System"],
+    works: ["sigap-klinik.example", "taman-baca.example"],
+    links: ["Behance", "LinkedIn"],
+  },
+  {
+    category: "alumni",
+    name: "Galih Wicaksono",
+    role: "Backend Developer",
+    hue: 100,
+    initials: "GW",
+    period: "2021 – 2024",
+    email: "galih@alumni.example",
+    meta: ["Now at", "Nusantara Cloud"],
+    bio: "Built API services and payment integrations for the logistics dashboard.",
+    skills: ["Node.js", "PostgreSQL", "Docker"],
+    works: ["nusa-logistik.example"],
+    links: ["GitHub", "LinkedIn"],
+  },
+];
+
+export const NAV_LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#projects", label: "Projects" },
+  { href: "#packages", label: "Packages" },
+  { href: "#team", label: "Team" },
+  { href: "#contact", label: "Contact" },
+];
