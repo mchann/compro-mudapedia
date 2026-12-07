@@ -1972,7 +1972,7 @@ nav .wrap {
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: #2347C5;
+  background: #495B96;
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
@@ -2103,11 +2103,11 @@ nav .wrap {
   }
 }
 
-/* faq: continues from Mudapedia logo blue portal */
+/* faq: continues from Mudapedia logo slate-indigo portal */
 #faq.fq {
   position: relative;
   z-index: 3;
-  background: linear-gradient(180deg, #2347C5 0%, #1C389E 65%, #0D183D 92%, var(--ink) 100%);
+  background: linear-gradient(180deg, #495B96 0%, #3A477A 58%, #18203D 88%, var(--ink) 100%);
   color: #F4F6FB;
 }
 
@@ -2176,7 +2176,7 @@ nav .wrap {
 
 .fq-item.o .fq-ic {
   background: #F4F6FB;
-  color: #1C389E;
+  color: #3A477A;
   transform: rotate(45deg);
 }
 
