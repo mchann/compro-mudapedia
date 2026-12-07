@@ -1487,6 +1487,10 @@ nav .wrap {
 }
 
 /* team */
+#team {
+  background: linear-gradient(180deg, #0A0E18 0%, #0A0E18 55%, var(--ink) 100%);
+}
+
 .tw {
   display: grid;
   grid-template-columns: 1fr 1fr;
