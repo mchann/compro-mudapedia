@@ -94,14 +94,14 @@ export function LogoConstructSection() {
       stageEl!.style.transform = `scale(${1 + zoomEase * 16})`;
       portalEl!.style.opacity = String(sine(seg(p, 0.82, 0.97)));
 
-      const c1 = seg(p, 0.04, 0.16);
+      const c1 = seg(p, 0.01, 0.14);
       const fadeZoom = 1 - seg(p, 0.76, 0.84);
       copy1!.style.opacity = String(c1 * (1 - 0.35 * seg(p, 0.5, 0.6)) * fadeZoom);
       copy1!.style.transform = `translateY(${(1 - c1) * 20}px)`;
       const c2 = seg(p, 0.52, 0.64);
       copy2!.style.opacity = String(c2 * fadeZoom);
       copy2!.style.transform = `translateY(${(1 - c2) * 20}px)`;
-      footEl!.style.opacity = String(fadeZoom);
+      footEl!.style.opacity = String(seg(p, 0, 0.06) * fadeZoom);
 
       const form = p >= 0.5;
       phaseEl!.textContent = form ? "Shipped" : "Blueprint";
@@ -131,7 +131,9 @@ export function LogoConstructSection() {
 
     const readTarget = () => {
       const r = section.getBoundingClientRect();
-      target = clamp(-r.top / (section.offsetHeight - window.innerHeight));
+      const leadIn = window.innerHeight * 0.45;
+      const travel = section.offsetHeight - window.innerHeight + leadIn;
+      target = clamp((leadIn - r.top) / travel);
       if (!raf) {
         last = performance.now();
         raf = requestAnimationFrame(tick);

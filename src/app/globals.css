@@ -1666,6 +1666,7 @@ nav .wrap {
 
 /* team */
 #team {
+  padding-bottom: clamp(44px, 5.5vw, 76px);
   background: linear-gradient(180deg, #0A0E18 0%, #0A0E18 55%, var(--ink) 100%);
 }
 
@@ -1717,14 +1718,42 @@ nav .wrap {
   font-style: normal;
 }
 
+.tc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.04) saturate(0.86) brightness(0.95);
+  pointer-events: none;
+  user-select: none;
+}
+
+.tc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.04) saturate(0.86) brightness(0.95);
+  pointer-events: none;
+  user-select: none;
+}
+
 .tc em {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), transparent 50%);
+  background:
+    linear-gradient(180deg, transparent 48%, rgba(8, 12, 22, 0.72) 82%, #080C16 100%),
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 55%);
+  pointer-events: none;
 }
 
 .tc b {
   position: relative;
+  z-index: 2;
   font: 600 18px var(--d);
 }
 
@@ -2026,10 +2055,35 @@ nav .wrap {
   font-style: normal;
 }
 
+.dc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.04) saturate(0.86) brightness(0.95);
+  pointer-events: none;
+}
+
+.dc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.04) saturate(0.86) brightness(0.95);
+  pointer-events: none;
+}
+
 .dc em {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), transparent 50%);
+  background:
+    linear-gradient(180deg, transparent 58%, rgba(8, 12, 22, 0.65) 88%, #080C16 100%),
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.08), transparent 55%);
+  pointer-events: none;
 }
 
 .df {
@@ -2131,7 +2185,7 @@ nav .wrap {
   position: relative;
   z-index: 3;
   background: var(--ink);
-  height: 620vh;
+  height: 480vh;
 }
 
 .lcp {

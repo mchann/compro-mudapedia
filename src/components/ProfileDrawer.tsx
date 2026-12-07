@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import type { TeamMember } from "@/data/landing";
 import { ArrowUpRightIcon } from "./Icons";
 import { useSmoothScroll } from "./SmoothScrollProvider";
@@ -15,8 +16,12 @@ interface ProfileDrawerProps {
   onStep: (delta: number) => void;
 }
 
-const grad = (hue: number) =>
-  `linear-gradient(160deg,hsl(${hue} 55% 22%),hsl(${hue + 20} 60% 7%))`;
+const STUDIO_CARD_BG =
+  "radial-gradient(circle at 50% 24%, rgba(124, 147, 240, 0.14), rgba(10, 14, 26, 0.96) 72%), #080C16";
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function ProfileDrawer({
   isOpen,
@@ -27,6 +32,11 @@ export function ProfileDrawer({
   onClose,
   onStep,
 }: ProfileDrawerProps) {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
   const { stop, start } = useSmoothScroll();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const dqRef = useRef<HTMLDivElement>(null);
@@ -60,7 +70,9 @@ export function ProfileDrawer({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, onClose, onStep]);
 
-  return (
+  if (!isClient) return null;
+
+  return createPortal(
     <div
       className={`dg${isOpen ? " on" : ""}`}
       id="dg"
@@ -106,8 +118,22 @@ export function ProfileDrawer({
           {member && (
             <div className="db">
               <div>
-                <div className="dc" style={{ background: grad(member.hue) }}>
-                  <i>{member.initials}</i>
+                <div className="dc" style={{ background: STUDIO_CARD_BG }}>
+                  {member.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="dc-img"
+                      style={
+                        member.photoPosition
+                          ? { objectPosition: member.photoPosition }
+                          : undefined
+                      }
+                    />
+                  ) : (
+                    <i>{member.initials}</i>
+                  )}
                   <em />
                 </div>
                 <dl className="df">
@@ -173,6 +199,7 @@ export function ProfileDrawer({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

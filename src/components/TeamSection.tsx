@@ -12,8 +12,8 @@ const CATEGORY_LABELS: Record<TeamCategory, string> = {
   alumni: "Alumni",
 };
 
-const grad = (hue: number) =>
-  `linear-gradient(160deg,hsl(${hue} 55% 22%),hsl(${hue + 20} 60% 7%))`;
+const STUDIO_CARD_BG =
+  "radial-gradient(circle at 50% 24%, rgba(124, 147, 240, 0.14), rgba(10, 14, 26, 0.96) 72%), #080C16";
 
 export function TeamSection() {
   const [group, setGroup] = useState<TeamCategory>("core");
@@ -42,13 +42,14 @@ export function TeamSection() {
     cards.forEach((c, i) => {
       const d = i - cur;
       const a = Math.abs(d);
+      const scale = a === 0 ? 1.08 : 0.84 - (Math.min(a, 3) - 1) * 0.12;
       gsap.to(c, {
         x: d * W,
-        scale: 1 - Math.min(a, 3) * 0.14,
-        opacity: a > 2 ? 0 : 1 - a * 0.28,
+        scale,
+        opacity: a > 2 ? 0 : 1 - a * 0.36,
         rotateY: d * -14,
         zIndex: 10 - a,
-        filter: `brightness(${a ? 0.55 : 1})`,
+        filter: a === 0 ? "brightness(1) blur(0px)" : "brightness(0.45) blur(1px)",
         duration: rm ? 0 : 0.8,
         ease: "power3.out",
       });
@@ -185,7 +186,7 @@ export function TeamSection() {
                 <div
                   key={member.name}
                   className="tc"
-                  style={{ background: grad(member.hue) }}
+                  style={{ background: STUDIO_CARD_BG }}
                   onClick={(e) => {
                     if (dragStateRef.current.drag) return;
                     setCur(i);
@@ -194,7 +195,22 @@ export function TeamSection() {
                     }
                   }}
                 >
-                  <i>{member.initials}</i>
+                  {member.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="tc-img"
+                      style={
+                        member.photoPosition
+                          ? { objectPosition: member.photoPosition }
+                          : undefined
+                      }
+                      draggable={false}
+                    />
+                  ) : (
+                    <i>{member.initials}</i>
+                  )}
                   <em />
                   <span
                     className="ta"
